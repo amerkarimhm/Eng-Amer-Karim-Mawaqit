@@ -51,11 +51,11 @@ nav a:hover{background:#fff;color:var(--teal)}
 .hero p{margin:0;color:#d6dcec;font-size:16.5px;max-width:46ch}
 .hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .hero .tags span{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:999px;padding:3px 11px;font-size:13px;color:#e8edf9}
-.hcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:16px 18px;backdrop-filter:blur(6px)}
-.hcard .lbl{font-size:13px;color:#cfd7ea;margin-bottom:2px}
+.hcard{background:rgba(8,14,30,.58);border:1px solid rgba(255,255,255,.26);border-radius:var(--r);padding:16px 18px;backdrop-filter:blur(8px);box-shadow:0 14px 34px rgba(4,8,18,.35)}
+.hcard .lbl{font-size:13px;color:#e6ecfa;margin-bottom:2px}
 .hcard .big{font-size:44px;font-weight:800;letter-spacing:1px;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}
-.hcard .sub{font-size:14px;color:#dbe2f2;margin-top:4px}
-.hcard .row{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13.5px;color:#cfd7ea;border-top:1px solid rgba(255,255,255,.16);padding-top:10px}
+.hcard .sub{font-size:14px;color:#eef2fb;margin-top:4px}
+.hcard .row{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13.5px;color:#e6ecfa;border-top:1px solid rgba(255,255,255,.22);padding-top:10px}
 section{padding:44px 0}
 h2{font-size:25px;margin:0 0 6px;line-height:1.5}
 .lead{color:var(--ink2);margin:0 0 22px;font-size:15.5px}
@@ -115,6 +115,8 @@ footer a:hover{color:var(--teal)}
 }
 @media (max-width:420px){
   .wrap{padding:0 14px}
+  select,input[type=text],input[type=number]{font-size:14px;padding:9px 8px}
+  .hcard .big{font-size:36px}
   .times{grid-template-columns:1fr 1fr}
   .t .v{font-size:23px}
   .hero h1{font-size:24px}
