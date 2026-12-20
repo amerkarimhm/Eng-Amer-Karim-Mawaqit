@@ -67,6 +67,7 @@ h2{font-size:25px;margin:0 0 6px;line-height:1.5}
 select,input[type=text],input[type=number],input[type=date]{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit;font-size:15px;background:#fdfdff;color:var(--ink)}
 select:focus,input:focus{outline:2px solid rgba(31,111,139,.28);border-color:var(--teal)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end}
 .seg{display:flex;gap:6px;background:#eef1f8;border-radius:12px;padding:4px}
 .seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
 .seg button.on{background:#fff;color:var(--teal);font-weight:700;box-shadow:0 2px 8px rgba(16,26,51,.08)}
@@ -85,7 +86,7 @@ select:focus,input:focus{outline:2px solid rgba(31,111,139,.28);border-color:var
 .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
-th{background:#f7f9fd;color:var(--ink2);font-size:13.5px;font-weight:700;position:sticky;top:64px}
+th{background:#f7f9fd;color:var(--ink2);font-size:13.5px;font-weight:700;position:sticky;top:0;z-index:2;box-shadow:inset 0 -1px 0 var(--line)}
 tbody tr:hover{background:#fbfcff}
 tbody tr.today{background:#fff8ea}
 .scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px}
@@ -108,6 +109,7 @@ footer a:hover{color:var(--teal)}
   .hero h1{font-size:27px}
   .grid{grid-template-columns:1fr}
   .times{grid-template-columns:repeat(2,1fr)}
+  .three{grid-template-columns:1fr 1fr}
   th{position:static}
   h2{font-size:22px}
 }
@@ -179,9 +181,19 @@ footer a:hover{color:var(--teal)}
             <input type="number" id="tz" step="0.5" min="-12" max="14" value="2">
           </div>
         </div>
+        <div class="two">
+          <div class="field">
+            <label for="dDay">اليوم</label>
+            <select id="dDay"></select>
+          </div>
+          <div class="field">
+            <label for="dMon">الشهر</label>
+            <select id="dMon"></select>
+          </div>
+        </div>
         <div class="field">
-          <label for="date">التاريخ</label>
-          <input type="date" id="date">
+          <label for="dYear">السنة</label>
+          <select id="dYear"></select>
         </div>
         <div class="times" id="times"></div>
         <div class="bar"><i id="bar"></i></div>
@@ -212,10 +224,14 @@ footer a:hover{color:var(--teal)}
   <div class="wrap">
     <h2>جدول الشهر</h2>
     <p class="lead">كل أيام الشهر بنفس المدينة ونفس طريقة الحساب. الشهر اللي فيه النهاردة بيتعلّم لوحده.</p>
-    <div class="two" style="max-width:520px;margin-bottom:16px">
+    <div class="three" style="max-width:660px;margin-bottom:16px">
       <div class="field" style="margin:0">
-        <label for="month">الشهر</label>
-        <input type="month" id="month">
+        <label for="mMon">شهر الجدول</label>
+        <select id="mMon"></select>
+      </div>
+      <div class="field" style="margin:0">
+        <label for="mYear">السنة</label>
+        <select id="mYear"></select>
       </div>
       <div class="field" style="margin:0;display:flex;align-items:flex-end">
         <button class="btn ghost" id="csvBtn" type="button" style="width:100%">نزّل CSV</button>
@@ -358,6 +374,7 @@ var METHODS=[
  {n:"قطر",f:18,i:90,im:true}
 ];
 var st={city:0,method:0,school:1,tz:2,y:2026,m:12,d:20,sound:false};
+var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 
 function compute(y,mo,d,lat,lng,tz,fajrA,ishaA,ishaMin,school){
   var jd=julian(y,mo,d)-lng/(15*24),sp=sunPos(jd);
@@ -443,8 +460,27 @@ function renderMonth(){
 /* ===== sky scene ===== */
 var sky=$("#sky"),stars=[];
 for(var i=0;i<70;i++){stars.push({x:Math.random()*1200,y:Math.random()*230,r:Math.random()*1.5+.4,p:Math.random()*6.28,s:Math.random()*.9+.3})}
+var HERO_GRAD={
+  night:"linear-gradient(180deg,#070d1c 0%,#0e1830 46%,#1b2740 72%,#2a2f4a 100%)",
+  dawn:"linear-gradient(180deg,#0b1226 0%,#1d2a4d 38%,#6b4a5c 68%,#c78a63 100%)",
+  day:"linear-gradient(180deg,#2a4a7a 0%,#4d78ad 40%,#8fb4d4 72%,#d8c6a8 100%)",
+  dusk:"linear-gradient(180deg,#141c38 0%,#3a2c50 40%,#8a4b4a 70%,#d08a5a 100%)"
+};
+function phase(){
+  var now=cityNow(),t=times();
+  var f=toMin(t.fajr),sr=toMin(t.sunrise),mg=toMin(t.maghrib),ish=toMin(t.isha);
+  if(f===null||sr===null||mg===null||ish===null)return "day";
+  if(now.min<f-20||now.min>ish+20)return "night";
+  if(now.min<f+35)return "dawn";
+  if(now.min<sr+40)return "dawn";
+  if(now.min<mg-40)return "day";
+  if(now.min<ish+20)return "dusk";
+  return "night";
+}
 function drawSky(){
   var now=cityNow(),t=times();
+  var ph=phase(),hero=document.querySelector(".hero");
+  if(hero)hero.style.background=HERO_GRAD[ph];
   var f=toMin(t.fajr)||300,sr=toMin(t.sunrise)||360,mag=toMin(t.maghrib)||1080;
   var night=(now.min<f||now.min>mag);
   var p=(now.min-f)/Math.max(1,(sr-f));
@@ -500,24 +536,38 @@ function fillSelects(){
 function setCity(i){
   st.city=i;st.tz=CITIES[i].tz;$("#tz").value=st.tz;$("#city").value=i;render();
 }
+function fillDates(){
+  var dd=$("#dDay"),dm=$("#dMon"),dy=$("#dYear"),mm=$("#mMon"),my=$("#mYear");
+  for(var i=1;i<=31;i++){var o=document.createElement("option");o.value=i;o.textContent=pad(i);dd.appendChild(o)}
+  MONTHS.forEach(function(n,i){var o=document.createElement("option");o.value=i+1;o.textContent=n;dm.appendChild(o);
+    var o2=document.createElement("option");o2.value=i+1;o2.textContent=n;mm.appendChild(o2)});
+  for(var y=2020;y<=2032;y++){var a=document.createElement("option");a.value=y;a.textContent=y;dy.appendChild(a);
+    var b=document.createElement("option");b.value=y;b.textContent=y;my.appendChild(b)}
+}
+function syncDates(){
+  $("#dDay").value=st.d;$("#dMon").value=st.m;$("#dYear").value=st.y;
+  $("#mMon").value=st.m;$("#mYear").value=st.y;
+}
 function init(){
-  fillSelects();
+  fillSelects();fillDates();
   var now=cityNow();st.y=now.y;st.m=now.m;st.d=now.d;
-  $("#date").value=st.y+"-"+pad(st.m)+"-"+pad(st.d);
-  $("#month").value=st.y+"-"+pad(st.m);
+  syncDates();
   setCity(0);
   $("#city").addEventListener("change",function(){setCity(+this.value)});
   $("#method").addEventListener("change",function(){st.method=+this.value;render()});
   $("#tz").addEventListener("input",function(){var v=parseFloat(this.value);if(!isNaN(v)){st.tz=v;render()}});
-  $("#date").addEventListener("change",function(){var p=this.value.split("-");if(p.length===3){st.y=+p[0];st.m=+p[1];st.d=+p[2];render()}});
-  $("#month").addEventListener("change",function(){var p=this.value.split("-");if(p.length===2){st.y=+p[0];st.m=+p[1];renderMonth()}});
+  $("#dDay").addEventListener("change",function(){st.d=+this.value;render()});
+  $("#dMon").addEventListener("change",function(){st.m=+this.value;render()});
+  $("#dYear").addEventListener("change",function(){st.y=+this.value;render()});
+  $("#mMon").addEventListener("change",function(){st.m=+this.value;syncDates();render()});
+  $("#mYear").addEventListener("change",function(){st.y=+this.value;syncDates();render()});
   document.querySelectorAll("#schoolSeg button").forEach(function(b){
     b.addEventListener("click",function(){
       document.querySelectorAll("#schoolSeg button").forEach(function(x){x.classList.remove("on")});
       b.classList.add("on");st.school=+b.getAttribute("data-school");render();
     });
   });
-  $("#todayBtn").addEventListener("click",function(){var n=cityNow();st.y=n.y;st.m=n.m;st.d=n.d;$("#date").value=st.y+"-"+pad(st.m)+"-"+pad(st.d);$("#month").value=st.y+"-"+pad(st.m);render()});
+  $("#todayBtn").addEventListener("click",function(){var n=cityNow();st.y=n.y;st.m=n.m;st.d=n.d;syncDates();render()});
   $("#copyBtn").addEventListener("click",function(){
     var t=times(),lines=[CITIES[st.city].n+" — "+pad(st.d)+"/"+pad(st.m)+"/"+st.y];
     ORDER.forEach(function(k){lines.push(NAMES[k]+": "+hm(t[k]))});
