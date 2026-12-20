@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eng Amer Karim · AK125 — مواقيت / مواقيت الصلاة وحسابها لأي مدينة</title>
+<meta name="description" content="حاسبة مواقيت الصلاة: اختر المدينة والمذهب وطريقة الحساب، شوف المواقيت والعدّاد للصلاة الجاية وجدول الشهر كامل. Eng Amer Karim · AK125">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "jobTitle": "Engineering student and builder",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+:root{
+  --ink:#1a2030;--ink2:#414a5e;--muted:#7b8598;--line:#dde3ee;--bg:#f6f7fb;--panel:#ffffff;
+  --night:#101a33;--night2:#1b2a4d;--gold:#c8912f;--gold2:#e8b458;--teal:#1f6f8b;--rose:#b3564a;
+  --r:16px;--shadow:0 10px 30px rgba(16,26,51,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,sans-serif;line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--teal)}
+header{position:sticky;top:0;z-index:30;background:rgba(246,247,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(200,145,47,.16)}
+.badge{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px;color:var(--muted);background:#fff}
+nav{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--ink2);text-decoration:none;font-size:14.5px;padding:6px 10px;border-radius:9px}
+nav a:hover{background:#fff;color:var(--teal)}
+.snd{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.snd:hover{border-color:var(--gold);color:var(--gold)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#0b1226 0%,#16233f 46%,#3a3a5c 72%,#8a5a4e 100%);color:#fff;border-bottom:1px solid var(--line)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .inner{position:relative;z-index:2;padding:54px 0 40px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+.hero h1{font-size:34px;line-height:1.45;margin:0 0 12px;font-weight:800}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p{margin:0;color:#d6dcec;font-size:16.5px;max-width:46ch}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero .tags span{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:999px;padding:3px 11px;font-size:13px;color:#e8edf9}
+.hcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:16px 18px;backdrop-filter:blur(6px)}
+.hcard .lbl{font-size:13px;color:#cfd7ea;margin-bottom:2px}
+.hcard .big{font-size:44px;font-weight:800;letter-spacing:1px;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}
+.hcard .sub{font-size:14px;color:#dbe2f2;margin-top:4px}
+.hcard .row{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13.5px;color:#cfd7ea;border-top:1px solid rgba(255,255,255,.16);padding-top:10px}
+section{padding:44px 0}
+h2{font-size:25px;margin:0 0 6px;line-height:1.5}
+.lead{color:var(--ink2);margin:0 0 22px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 14px;font-size:17px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13.5px;color:var(--ink2);margin-bottom:6px;font-weight:600}
+select,input[type=text],input[type=number],input[type=date]{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit;font-size:15px;background:#fdfdff;color:var(--ink)}
+select:focus,input:focus{outline:2px solid rgba(31,111,139,.28);border-color:var(--teal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:6px;background:#eef1f8;border-radius:12px;padding:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
+.seg button.on{background:#fff;color:var(--teal);font-weight:700;box-shadow:0 2px 8px rgba(16,26,51,.08)}
+.btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.06)}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+.t{background:#fbfcff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;overflow:hidden}
+.t .n{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.t .v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px;margin-top:2px}
+.t.next{border-color:var(--gold);background:linear-gradient(180deg,#fffaf0,#fff6e6);box-shadow:0 6px 18px rgba(200,145,47,.18)}
+.t.next .v{color:#8a5f12}
+.t .pin{position:absolute;top:10px;left:10px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.bar{height:8px;background:#eef1f8;border-radius:999px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+th{background:#f7f9fd;color:var(--ink2);font-size:13.5px;font-weight:700;position:sticky;top:64px}
+tbody tr:hover{background:#fbfcff}
+tbody tr.today{background:#fff8ea}
+.scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:15.5px}
+details p{color:var(--ink2);margin:8px 0 0;font-size:15px}
+.formula{background:#0f1a30;color:#e8edf9;border-radius:12px;padding:14px 16px;font-size:15px;direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace;overflow:auto}
+.formula b{color:var(--gold2)}
+.steps{display:grid;gap:10px;margin-top:14px}
+.step{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.step .k{font-size:13px;color:var(--gold);font-weight:700}
+.step .d{color:var(--ink2);font-size:15px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+footer .frow{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer a{color:var(--ink2);text-decoration:none}
+footer a:hover{color:var(--teal)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+@media (max-width:900px){
+  .hero .inner{grid-template-columns:1fr;gap:18px;padding:36px 0 30px}
+  .hero h1{font-size:27px}
+  .grid{grid-template-columns:1fr}
+  .times{grid-template-columns:repeat(2,1fr)}
+  th{position:static}
+  h2{font-size:22px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 14px}
+  .times{grid-template-columns:1fr 1fr}
+  .t .v{font-size:23px}
+  .hero h1{font-size:24px}
+  nav a{font-size:13.5px;padding:5px 8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hrow">
+    <div class="brand"><span class="dot"></span><span>Eng Amer Karim</span><span class="badge">AK125</span></div>
+    <nav>
+      <a href="#hasiba">الحاسبة</a>
+      <a href="#shahr">جدول الشهر</a>
+      <a href="#hesab">إزاي بيحسب</a>
+      <a href="#asela">أسئلة</a>
+    </nav>
+    <button class="snd" id="sndBtn" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+<section class="hero">
+  <svg id="sky" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap inner">
+    <div>
+      <h1>مواقيت الصلاة، <em>محسوبة</em> لمدينتك بالدقيقة</h1>
+      <p>اختار المدينة وطريقة الحساب، وشوف مواقيت اليوم والعدّاد للصلاة الجاية وجدول الشهر كامل. الحساب كله فلكي على المتصفح، من غير أي خدمة خارجية.</p>
+      <div class="tags"><span>8 طرق حساب</span><span>مذهبين للعصر</span><span>جدول شهر كامل</span><span>تنزيل CSV</span></div>
+    </div>
+    <div class="hcard">
+      <div class="lbl">الصلاة الجاية</div>
+      <div class="big" id="heroNext">—</div>
+      <div class="sub" id="heroCity">القاهرة</div>
+      <div class="row"><span id="heroDate">—</span><span id="heroHijri">—</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="hasiba">
+  <div class="wrap">
+    <h2>الحاسبة</h2>
+    <p class="lead">غيّر أي إعداد والمواقيت بتتحسب من جديد على طول.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="two">
+          <div class="field">
+            <label for="city">المدينة</label>
+            <select id="city"></select>
+          </div>
+          <div class="field">
+            <label for="method">طريقة الحساب</label>
+            <select id="method"></select>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label>مذهب العصر</label>
+            <div class="seg" id="schoolSeg">
+              <button type="button" data-school="1" class="on">الجمهور (ظل 1)</button>
+              <button type="button" data-school="2">الحنفي (ظل 2)</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="tz">فرق التوقيت عن UTC (ساعة)</label>
+            <input type="number" id="tz" step="0.5" min="-12" max="14" value="2">
+          </div>
+        </div>
+        <div class="field">
+          <label for="date">التاريخ</label>
+          <input type="date" id="date">
+        </div>
+        <div class="times" id="times"></div>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="meta"><span id="metaFrom">—</span><span id="metaTo">—</span></div>
+        <p class="note" id="tzNote">المواقيت بالتوقيت المحلي للمدينة المختارة.</p>
+      </div>
+      <aside class="card">
+        <h3>الجاية</h3>
+        <div class="t next" style="margin-bottom:12px">
+          <div class="n">الصلاة الجاية <span id="nextName">—</span></div>
+          <div class="v" id="nextIn">—</div>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="k">التاريخ</div><div class="d" id="sideDate">—</div></div>
+          <div class="step"><div class="k">هجري</div><div class="d" id="sideHijri">—</div></div>
+          <div class="step"><div class="k">طول النهار</div><div class="d" id="sideDay">—</div></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn" id="copyBtn" type="button">انسخ المواقيت</button>
+          <button class="btn ghost" id="todayBtn" type="button">النهاردة</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="shahr" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>جدول الشهر</h2>
+    <p class="lead">كل أيام الشهر بنفس المدينة ونفس طريقة الحساب. الشهر اللي فيه النهاردة بيتعلّم لوحده.</p>
+    <div class="two" style="max-width:520px;margin-bottom:16px">
+      <div class="field" style="margin:0">
+        <label for="month">الشهر</label>
+        <input type="month" id="month">
+      </div>
+      <div class="field" style="margin:0;display:flex;align-items:flex-end">
+        <button class="btn ghost" id="csvBtn" type="button" style="width:100%">نزّل CSV</button>
+      </div>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>اليوم</th><th>الفجر</th><th>الشروق</th><th>الظهر</th><th>العصر</th><th>المغرب</th><th>العشاء</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="monthNote">—</p>
+  </div>
+</section>
+
+<section id="hesab">
+  <div class="wrap">
+    <h2>إزاي بيحسب</h2>
+    <p class="lead">الحساب فلكي بحت: موقع الشمس في يوم معيّن، وبعده زوايا بسيطة. مفيش جدول محفوظ ولا خدمة خارجية.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>المعادلات</h3>
+        <p style="margin-top:0;color:var(--ink2)">اليوم الفلكي بيدخل من رقم اليوم اليولياني، ومنه موقع الشمس:</p>
+        <div class="formula">
+JD = 367·Y − ⌊7(Y + ⌊(M+9)/12⌋)/4⌋ + ⌊275M/9⌋ + D + 1 725 013<br>
+g = 357.529 + 0.98560028·D<sub>n</sub> &nbsp; (متوسط الطول)<br>
+q = 280.459 + 0.98564736·D<sub>n</sub> &nbsp; (طول متوسط معدّل)<br>
+L = q + 1.915·sin g + 0.020·sin 2g<br>
+ε = 23.439 − 0.00000036·D<sub>n</sub><br>
+<b>δ = asin(sin ε · sin L)</b> &nbsp; (ميل الشمس)<br>
+<b>EqT = q/15 − RA</b> &nbsp; (معادلة الزمن)
+        </div>
+        <p style="color:var(--ink2);margin-bottom:0">وبعدها زاوية الساعة لكل صلاة، والوقت = الظهر ± الزاوية ÷ 15:</p>
+        <div class="formula" style="margin-top:10px">
+T(α) = (1/15) · acos[( −sin α − sin δ·sin φ ) / ( cos δ·cos φ )]<br>
+الظهر = 12 − EqT − λ/15 + tz<br>
+الفجر = الظهر − T(زاوية الفجر) &nbsp; · &nbsp; العشاء = الظهر + T(زاوية العشاء)<br>
+الشروق/المغرب = الظهر ∓ T(0.833°)<br>
+<b>العصر = الظهر + T( −acot( ظل + tan|φ − δ| ) )</b>
+        </div>
+      </div>
+      <aside class="card">
+        <h3>الخطوات</h3>
+        <div class="steps">
+          <div class="step"><div class="k">1</div><div class="d">نحسب رقم اليوم اليولياني ونطرح منه خط الطول، فيطلع موقع الشمس في لحظة الظهر.</div></div>
+          <div class="step"><div class="k">2</div><div class="d">من الميل ومعادلة الزمن نطلع وقت الظهر الحقيقي للمدينة.</div></div>
+          <div class="step"><div class="k">3</div><div class="d">زاوية الساعة بتقول إمتى الشمس توصل لارتفاع معيّن: 19.5° للفجر مثلًا في طريقة المساحة المصرية.</div></div>
+          <div class="step"><div class="k">4</div><div class="d">العصر مالوش زاوية ثابتة: بيتحدد بطول ظل الميل (1 أو 2 حسب المذهب).</div></div>
+          <div class="step"><div class="k">5</div><div class="d">نحوّل الكسر العشري لدقايق ونقرّب لأقرب دقيقة.</div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="asela" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>أسئلة</h2>
+    <p class="lead">الأسئلة اللي بتتكرر عن المواقيت وحسابها.</p>
+    <details><summary>ليه المواقيت هنا بتفرق دقيقة أو دقيقتين عن مسجد الحي؟</summary><p>لأن الحساب رياضي على إحداثيات المدينة، والمساجد بتضيف احتياط (تأخير) للفجر والعشاء أحيانًا، وبتعتمد أحيانًا على طريقة حساب تانية أو على رؤية الهلال. الفرق دقيقة أو دقيقتين طبيعي، والصلاة تبقى على مواقيت المسجد اللي بتصلي فيه.</p></details>
+    <details><summary>إيه الفرق بين طرق الحساب؟</summary><p>الفرق في زاوية الفجر والعشاء: المساحة المصرية 19.5 و17.5 درجة، رابطة العالم الإسلامي 18 و17، كراتشي 18 و18، أم القرى 18.5 والعشاء بعد المغرب بـ90 دقيقة، ودبي وتركيا وقطر لهم زوايا أو مدد خاصة. الظهر والعصر والمغرب مشتركين في كل الطرق تقريبًا.</p></details>
+    <details><summary>ليه وقت العصر بيتغيّر لما أختار الحنفي؟</summary><p>لأن الحنفي بيقول إن العصر يبدأ لما يصير ظل الشيء مثليه، والجمهور بيقول مثله. فالعصر الحنفي بييجي بعد الجمهور بحوالي ساعة إلا ربع في أغلب الأيام.</p></details>
+    <details><summary>أحسب المواقيت بإيه لو أنا في مدينة فيها توقيت صيفي؟</summary><p>اختار فرق التوقيت الصح عن UTC (مثلًا مصر 2 في الشتا و3 في الصيف). الحاسبة بتعرض الوقت المحلي على الفرق اللي بتختاره، فلو الفرق غلط كل المواقيت هتزح ساعة.</p></details>
+    <details><summary>الشروق والمغرب هنا معناهم إيه؟</summary><p>الشروق هو أول ما حرف الشمس يظهر على الأفق (زاوية 0.833 درجة تحت الأفق، حسب انكسار الضوء ونصف قطر الشمس). المغرب هو غروب الحرف، وهو نفسه بداية وقت المغرب.</p></details>
+    <details><summary>ليه الفجر والعشاء بيختفوا في بعض المدن الشمالية؟</summary><p>في خطوط العرض العالية الشمس ما بتنزلش تحت الأفق بزاوية كافية في الصيف، فمعادلة زاوية الساعة بتطلع خارج المدى المسموح. الحاسبة بتعرض شرطة (—) بدل ما تخترع وقت مش موجود.</p></details>
+    <details><summary>التاريخ الهجري هنا دقيق؟</summary><p>معروض من تقويم أم القرى عبر المتصفح، وهو تقويم حسابي. بداية الشهر الفعلية بتتحدد بالرؤية، فممكن يفرق يوم عن التقويم المحلي عندك.</p></details>
+    <details><summary>بياناتي بتتبعت لحاجة؟</summary><p>لأ. كل الحساب بيحصل جوه المتصفح، مفيش أي طلب شبكة، ومفيش تخزين لأي بيانات شخصية.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><strong>Eng Amer Karim</strong> · <span class="badge">AK125</span> — مواقيت / حاسبة مواقيت الصلاة</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">eng-amer-karim.vercel.app</a>
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+      <a href="https://github.com/amerkarimhm" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var R=Math.PI/180,$=function(s){return document.querySelector(s)};
+function sin(d){return Math.sin(d*R)}function cos(d){return Math.cos(d*R)}function tan(d){return Math.tan(d*R)}
+function arcsin(x){return Math.asin(x)/R}function arccos(x){return Math.acos(x)/R}
+function arctan2(y,x){return Math.atan2(y,x)/R}function arccot(x){return Math.atan(1/x)/R}
+function fixAngle(a){a=a-360*Math.floor(a/360);return a<0?a+360:a}
+function fixHour(a){a=a-24*Math.floor(a/24);return a<0?a+24:a}
+function julian(y,m,d){if(m<=2){y-=1;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;}
+function sunPos(jd){var D=jd-2451545.0;var g=fixAngle(357.529+0.98560028*D);var q=fixAngle(280.459+0.98564736*D);var L=fixAngle(q+1.915*sin(g)+0.020*sin(2*g));var e=23.439-0.00000036*D;var RA=arctan2(cos(e)*sin(L),cos(L))/15;var eqt=q/15-fixHour(RA);return {decl:arcsin(sin(e)*sin(L)),eqt:eqt};}
+
+var CITIES=[
+ {n:"القاهرة",la:30.0444,lo:31.2357,tz:2},
+ {n:"الجيزة",la:30.0131,lo:31.2089,tz:2},
+ {n:"الإسكندرية",la:31.2001,lo:29.9187,tz:2},
+ {n:"المنصورة",la:31.0409,lo:31.3785,tz:2},
+ {n:"طنطا",la:30.7865,lo:31.0004,tz:2},
+ {n:"أسيوط",la:27.1809,lo:31.1837,tz:2},
+ {n:"المنيا",la:28.1099,lo:30.7503,tz:2},
+ {n:"سوهاج",la:26.5591,lo:31.6957,tz:2},
+ {n:"أسوان",la:24.0889,lo:32.8998,tz:2},
+ {n:"الأقصر",la:25.6872,lo:32.6396,tz:2},
+ {n:"بورسعيد",la:31.2653,lo:32.3019,tz:2},
+ {n:"السويس",la:29.9668,lo:32.5498,tz:2},
+ {n:"الغردقة",la:27.2579,lo:33.8116,tz:2},
+ {n:"شرم الشيخ",la:27.9158,lo:34.3299,tz:2},
+ {n:"مرسى مطروح",la:31.3543,lo:27.2373,tz:2},
+ {n:"مكة المكرمة",la:21.4225,lo:39.8262,tz:3},
+ {n:"المدينة المنورة",la:24.4672,lo:39.6111,tz:3},
+ {n:"الرياض",la:24.7136,lo:46.6753,tz:3},
+ {n:"جدة",la:21.4858,lo:39.1925,tz:3},
+ {n:"دبي",la:25.2048,lo:55.2708,tz:4},
+ {n:"الدوحة",la:25.2854,lo:51.5310,tz:3},
+ {n:"الكويت",la:29.3759,lo:47.9774,tz:3},
+ {n:"المنامة",la:26.2285,lo:50.5860,tz:3},
+ {n:"مسقط",la:23.5880,lo:58.3829,tz:4},
+ {n:"عمّان",la:31.9539,lo:35.9106,tz:3},
+ {n:"بيروت",la:33.8938,lo:35.5018,tz:3},
+ {n:"بغداد",la:33.3152,lo:44.3661,tz:3},
+ {n:"الخرطوم",la:15.5007,lo:32.5599,tz:2},
+ {n:"تونس",la:36.8065,lo:10.1815,tz:1},
+ {n:"الجزائر",la:36.7538,lo:3.0588,tz:1},
+ {n:"الرباط",la:34.0209,lo:-6.8416,tz:1},
+ {n:"إستانبول",la:41.0082,lo:28.9784,tz:3},
+ {n:"لندن",la:51.5074,lo:-0.1278,tz:0},
+ {n:"باريس",la:48.8566,lo:2.3522,tz:1},
+ {n:"برلين",la:52.5200,lo:13.4050,tz:1},
+ {n:"نيويورك",la:40.7128,lo:-74.0060,tz:-5},
+ {n:"تورونتو",la:43.6532,lo:-79.3832,tz:-5}
+];
+var METHODS=[
+ {n:"مصلحة المساحة المصرية",f:19.5,i:17.5},
+ {n:"أم القرى (مكة)",f:18.5,i:90,im:true},
+ {n:"رابطة العالم الإسلامي",f:18,i:17},
+ {n:"جامعة العلوم الإسلامية كراتشي",f:18,i:18},
+ {n:"ISNA (أمريكا الشمالية)",f:15,i:15},
+ {n:"دبي",f:18.2,i:18.2},
+ {n:"تركيا (ديانت)",f:18,i:17},
+ {n:"قطر",f:18,i:90,im:true}
+];
+var st={city:0,method:0,school:1,tz:2,y:2026,m:12,d:20,sound:false};
+
+function compute(y,mo,d,lat,lng,tz,fajrA,ishaA,ishaMin,school){
+  var jd=julian(y,mo,d)-lng/(15*24),sp=sunPos(jd);
+  var dhuhr=fixHour(12-sp.eqt-lng/15+tz);
+  function T(a){var x=(-sin(a)-sin(sp.decl)*sin(lat))/(cos(sp.decl)*cos(lat));if(x>1||x<-1)return NaN;return arccos(x)/15;}
+  var asrAng=-arccot(school+tan(Math.abs(lat-sp.decl)));
+  var o={fajr:dhuhr-T(fajrA),sunrise:dhuhr-T(0.833),dhuhr:dhuhr,asr:dhuhr+T(asrAng),maghrib:dhuhr+T(0.833),isha:ishaMin?dhuhr+T(0.833)+ishaA/60:dhuhr+T(ishaA)};
+  return o;
+}
+var NAMES={fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
+var ORDER=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
+function hm(h){if(h===null||h===undefined||isNaN(h))return "—";h=fixHour(h);var m=Math.round(h*60);m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
+function toMin(h){return isNaN(h)?null:Math.round(fixHour(h)*60);}
+function cityNow(){var d=new Date(Date.now()+st.tz*3600*1000);return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),min:d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60};}
+function pad(n){return String(n).padStart(2,"0")}
+function hijri(y,m,d){
+  try{
+    var f=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"});
+    return f.format(new Date(Date.UTC(y,m-1,d,12)));
+  }catch(e){return "—"}
+}
+function params(){var M=METHODS[st.method];return {f:M.f,i:M.i,im:!!M.im}}
+
+function times(){var c=CITIES[st.city],p=params();return compute(st.y,st.m,st.d,c.la,c.lo,st.tz,p.f,p.i,p.im,st.school)}
+
+function nextPrayer(){
+  var c=CITIES[st.city],p=params(),t=times(),now=cityNow();
+  var list=ORDER.map(function(k){return {k:k,min:toMin(t[k])}}).filter(function(o){return o.min!==null});
+  for(var i=0;i<list.length;i++){if(list[i].min>now.min)return {name:NAMES[list[i].k],key:list[i].k,inMin:list[i].min-now.min,day:"today"}}
+  var tm=compute(st.y,st.m,st.d+1,c.la,c.lo,st.tz,p.f,p.i,p.im,st.school);
+  return {name:NAMES.fajr,key:"fajr",inMin:1440-now.min+toMin(tm.fajr),day:"tomorrow"};
+}
+
+function render(){
+  var t=times(),now=cityNow(),p=params();
+  var box=$("#times");box.innerHTML="";
+  var nx=nextPrayer();
+  ORDER.forEach(function(k){
+    var d=document.createElement("div");
+    d.className="t"+(k===nx.key&&nx.day==="today"?" next":"");
+    d.innerHTML=(k===nx.key&&nx.day==="today"?'<span class="pin"></span>':"")+'<div class="n">'+NAMES[k]+'</div><div class="v">'+hm(t[k])+'</div>';
+    d.addEventListener("click",function(){beep(k)});
+    box.appendChild(d);
+  });
+  var f=toMin(t.fajr),ish=toMin(t.isha);
+  var pct=(f!==null&&ish!==null)?Math.max(0,Math.min(100,((now.min-f)/(ish-f))*100)):0;
+  $("#bar").style.width=pct.toFixed(1)+"%";
+  $("#metaFrom").textContent="الفجر "+hm(t.fajr);
+  $("#metaTo").textContent="العشاء "+hm(t.isha);
+  $("#nextName").textContent=nx.name;
+  $("#heroNext").textContent=nx.name+" بعد "+fmtLeft(nx.inMin*60);
+  $("#heroCity").textContent=CITIES[st.city].n+" · "+METHODS[st.method].n;
+  $("#heroDate").textContent=pad(st.d)+"/"+pad(st.m)+"/"+st.y;
+  var hj=hijri(st.y,st.m,st.d);
+  $("#heroHijri").textContent=hj;
+  $("#sideDate").textContent=pad(st.d)+"/"+pad(st.m)+"/"+st.y+" — "+["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"][new Date(Date.UTC(st.y,st.m-1,st.d)).getUTCDay()];
+  $("#sideHijri").textContent=hj;
+  var dayLen=(toMin(t.maghrib)!==null&&toMin(t.sunrise)!==null)?(toMin(t.maghrib)-toMin(t.sunrise)):null;
+  $("#sideDay").textContent=dayLen?Math.floor(dayLen/60)+" ساعة و"+pad(dayLen%60)+" دقيقة":"—";
+  $("#tzNote").textContent="المواقيت بالتوقيت المحلي لـ"+CITIES[st.city].n+" (UTC"+(st.tz>=0?"+":"")+st.tz+")، طريقة "+METHODS[st.method].n+".";
+  renderMonth();
+  return {times:t,next:nx};
+}
+function fmtLeft(sec){sec=Math.max(0,Math.round(sec));var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return (h?h+":"+pad(m):pad(m))+":"+pad(s)}
+
+function renderMonth(){
+  var c=CITIES[st.city],p=params(),tb=$("#tbody");tb.innerHTML="";
+  var dim=new Date(Date.UTC(st.y,st.m,0)).getUTCDate();
+  var today=cityNow();
+  var rows=0;
+  for(var d=1;d<=dim;d++){
+    var t=compute(st.y,st.m,d,c.la,c.lo,st.tz,p.f,p.i,p.im,st.school);
+    var tr=document.createElement("tr");
+    var isToday=(today.y===st.y&&today.m===st.m&&today.d===d);
+    if(isToday)tr.className="today";
+    tr.innerHTML="<td>"+pad(d)+"</td>"+ORDER.map(function(k){return "<td>"+hm(t[k])+"</td>"}).join("");
+    tb.appendChild(tr);rows++;
+  }
+  $("#monthNote").textContent=rows+" يوم — "+CITIES[st.city].n+" — "+METHODS[st.method].n+" — العصر على ظل "+st.school+".";
+  return rows;
+}
+
+/* ===== sky scene ===== */
+var sky=$("#sky"),stars=[];
+for(var i=0;i<70;i++){stars.push({x:Math.random()*1200,y:Math.random()*230,r:Math.random()*1.5+.4,p:Math.random()*6.28,s:Math.random()*.9+.3})}
+function drawSky(){
+  var now=cityNow(),t=times();
+  var f=toMin(t.fajr)||300,sr=toMin(t.sunrise)||360,mag=toMin(t.maghrib)||1080;
+  var night=(now.min<f||now.min>mag);
+  var p=(now.min-f)/Math.max(1,(sr-f));
+  var sunX, sunY, showSun=true;
+  var dayP=Math.max(0,Math.min(1,(now.min-sr)/Math.max(1,(mag-sr))));
+  sunX=60+dayP*1080;
+  sunY=200-Math.sin(dayP*Math.PI)*150;
+  var isDay=now.min>sr&&now.min<mag;
+  if(!isDay){showSun=false}
+  var el=[];
+  el.push('<defs><radialGradient id="glow"><stop offset="0%" stop-color="#ffd88a" stop-opacity=".9"/><stop offset="100%" stop-color="#ffd88a" stop-opacity="0"/></radialGradient>'+
+          '<linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b1226" stop-opacity="0"/><stop offset="100%" stop-color="#0b1226" stop-opacity=".85"/></linearGradient></defs>');
+  el.push('<g opacity="'+(night?"0.95":"0.12")+'">');
+  stars.forEach(function(s,idx){var tw=0.5+0.5*Math.sin(Date.now()/900*s.s+s.p);el.push('<circle cx="'+s.x.toFixed(1)+'" cy="'+s.y.toFixed(1)+'" r="'+s.r.toFixed(2)+'" fill="#fff" opacity="'+(tw*0.9).toFixed(2)+'"/>')});
+  el.push('</g>');
+  if(showSun){
+    el.push('<circle cx="'+sunX.toFixed(1)+'" cy="'+sunY.toFixed(1)+'" r="150" fill="url(#glow)"/>');
+    el.push('<circle cx="'+sunX.toFixed(1)+'" cy="'+sunY.toFixed(1)+'" r="26" fill="#ffd88a"/>');
+  }else{
+    var mx=now.min>mag?(now.min-mag)/(1440-mag+f):(now.min+f-mag)/f;
+    mx=Math.max(0,Math.min(1,mx));
+    el.push('<circle cx="'+(80+mx*1040).toFixed(1)+'" cy="'+(150-Math.sin(mx*Math.PI)*110).toFixed(1)+'" r="22" fill="#e9eefc"/>');
+    el.push('<circle cx="'+(88+mx*1040).toFixed(1)+'" cy="'+(146-Math.sin(mx*Math.PI)*110).toFixed(1)+'" r="19" fill="#16233f"/>');
+  }
+  el.push('<path d="M0 330 Q 300 250 600 320 T 1200 300 L1200 420 L0 420 Z" fill="#0a1224" opacity=".85"/>');
+  el.push('<g fill="#08101f" opacity=".95"><rect x="120" y="300" width="8" height="60"/><path d="M124 300 q-16 -18 0 -34 q16 16 0 34"/><rect x="980" y="290" width="9" height="70"/><path d="M984 290 q-18 -20 0 -38 q18 18 0 38"/><rect x="300" y="318" width="60" height="34"/><path d="M300 318 q30 -26 60 0"/><rect x="840" y="310" width="70" height="42"/><path d="M840 310 q35 -28 70 0"/></g>');
+  el.push('<rect x="0" y="0" width="1200" height="420" fill="url(#hz)" opacity=".35"/>');
+  sky.innerHTML=el.join("");
+}
+
+/* ===== sound ===== */
+var AC=null;
+function ctx(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}return AC}
+function beep(key){
+  if(!st.sound)return;
+  var a=ctx();if(!a)return;
+  var base={fajr:392,sunrise:440,dhuhr:523,asr:494,maghrib:466,isha:349}[key]||440;
+  [0,0.18].forEach(function(dt,i){
+    var o=a.createOscillator(),g=a.createGain();
+    o.type="sine";o.frequency.value=base*(i?1.5:1);
+    g.gain.setValueAtTime(0.0001,a.currentTime+dt);
+    g.gain.exponentialRampToValueAtTime(0.12,a.currentTime+dt+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+dt+0.5);
+    o.connect(g);g.connect(a.destination);o.start(a.currentTime+dt);o.stop(a.currentTime+dt+0.55);
+  });
+}
+
+/* ===== ui ===== */
+function fillSelects(){
+  var cs=$("#city");CITIES.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c.n;cs.appendChild(o)});
+  var ms=$("#method");METHODS.forEach(function(m,i){var o=document.createElement("option");o.value=i;o.textContent=m.n;ms.appendChild(o)});
+}
+function setCity(i){
+  st.city=i;st.tz=CITIES[i].tz;$("#tz").value=st.tz;$("#city").value=i;render();
+}
+function init(){
+  fillSelects();
+  var now=cityNow();st.y=now.y;st.m=now.m;st.d=now.d;
+  $("#date").value=st.y+"-"+pad(st.m)+"-"+pad(st.d);
+  $("#month").value=st.y+"-"+pad(st.m);
+  setCity(0);
+  $("#city").addEventListener("change",function(){setCity(+this.value)});
+  $("#method").addEventListener("change",function(){st.method=+this.value;render()});
+  $("#tz").addEventListener("input",function(){var v=parseFloat(this.value);if(!isNaN(v)){st.tz=v;render()}});
+  $("#date").addEventListener("change",function(){var p=this.value.split("-");if(p.length===3){st.y=+p[0];st.m=+p[1];st.d=+p[2];render()}});
+  $("#month").addEventListener("change",function(){var p=this.value.split("-");if(p.length===2){st.y=+p[0];st.m=+p[1];renderMonth()}});
+  document.querySelectorAll("#schoolSeg button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#schoolSeg button").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");st.school=+b.getAttribute("data-school");render();
+    });
+  });
+  $("#todayBtn").addEventListener("click",function(){var n=cityNow();st.y=n.y;st.m=n.m;st.d=n.d;$("#date").value=st.y+"-"+pad(st.m)+"-"+pad(st.d);$("#month").value=st.y+"-"+pad(st.m);render()});
+  $("#copyBtn").addEventListener("click",function(){
+    var t=times(),lines=[CITIES[st.city].n+" — "+pad(st.d)+"/"+pad(st.m)+"/"+st.y];
+    ORDER.forEach(function(k){lines.push(NAMES[k]+": "+hm(t[k]))});
+    var txt=lines.join("\n");
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){flash("اتنسخت")},function(){fallbackCopy(txt)})}else{fallbackCopy(txt)}
+  });
+  $("#csvBtn").addEventListener("click",function(){
+    var c=CITIES[st.city],p=params(),dim=new Date(Date.UTC(st.y,st.m,0)).getUTCDate();
+    var out=["date,fajr,sunrise,dhuhr,asr,maghrib,isha"];
+    for(var d=1;d<=dim;d++){var t=compute(st.y,st.m,d,c.la,c.lo,st.tz,p.f,p.i,p.im,st.school);
+      out.push([st.y+"-"+pad(st.m)+"-"+pad(d)].concat(ORDER.map(function(k){return hm(t[k])})).join(","));}
+    var blob=new Blob(["\ufeff"+out.join("\n")],{type:"text/csv;charset=utf-8"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="mawaqit-"+CITIES[st.city].n.replace(/\s/g,"-")+"-"+st.y+"-"+pad(st.m)+".csv";
+    document.body.appendChild(a);a.click();document.body.removeChild(a);flash("نزل الملف");
+  });
+  $("#sndBtn").addEventListener("click",function(){
+    st.sound=!st.sound;this.textContent="الصوت: "+(st.sound?"شغال":"مقفول");
+    if(st.sound){var a=ctx();if(a&&a.state==="suspended")a.resume();beep("dhuhr")}
+  });
+  setInterval(function(){
+    var nx=nextPrayer();
+    $("#heroNext").textContent=nx.name+" بعد "+fmtLeft(nx.inMin*60);
+    $("#nextIn").textContent=fmtLeft(nx.inMin*60);
+    drawSky();
+  },1000);
+  $("#nextIn").textContent=fmtLeft(nextPrayer().inMin*60);
+  render();
+  setInterval(function(){var t=times(),now=cityNow(),f=toMin(t.fajr),ish=toMin(t.isha);
+    if(f!==null&&ish!==null){$("#bar").style.width=Math.max(0,Math.min(100,((now.min-f)/(ish-f))*100)).toFixed(1)+"%"}},5000);
+}
+function fallbackCopy(txt){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");flash("اتنسخت")}catch(e){}document.body.removeChild(ta)}
+function flash(msg){var b=$("#copyBtn");if(!b)return;var old=b.textContent;b.textContent=msg;setTimeout(function(){b.textContent=old},1400)}
+
+window.__mawaqit={
+  cfg:function(){return {city:CITIES[st.city].n,method:METHODS[st.method].n,school:st.school,tz:st.tz,date:st.y+"-"+pad(st.m)+"-"+pad(st.d)}},
+  times:function(){var t=times(),o={};ORDER.forEach(function(k){o[k]=hm(t[k])});return o},
+  next:function(){var n=nextPrayer();return {name:n.name,left:fmtLeft(n.inMin*60),day:n.day}},
+  table:function(){return {rows:document.querySelectorAll("#tbody tr").length,first:document.querySelector("#tbody tr")?document.querySelector("#tbody tr").innerText.replace(/\s+/g," ").trim():""}},
+  compute:function(y,m,d,la,lo,tz,f,i,im,sc){return compute(y,m,d,la,lo,tz,f,i,im,sc)},
+  hm:hm
+};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+</body>
+</html>
